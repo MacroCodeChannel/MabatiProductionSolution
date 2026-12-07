@@ -1,0 +1,67 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.CoilFormViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 class="h3">Edit Coil</h1>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="col-md-6">
+                <label asp-for="CoilNumber" class="form-label"></label>
+                <input asp-for="CoilNumber" class="form-control" />
+                <span asp-validation-for="CoilNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="CoilMaterial" class="form-label"></label>
+                <input asp-for="CoilMaterial" class="form-control" />
+                <span asp-validation-for="CoilMaterial" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Thickness" class="form-label"></label>
+                <input asp-for="Thickness" class="form-control" />
+                <span asp-validation-for="Thickness" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="BatchNumber" class="form-label"></label>
+                <input asp-for="BatchNumber" class="form-control" />
+                <span asp-validation-for="BatchNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ReceivedWeightKg" class="form-label"></label>
+                <input asp-for="ReceivedWeightKg" class="form-control" />
+                <span asp-validation-for="ReceivedWeightKg" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TotalCost" class="form-label"></label>
+                <input asp-for="TotalCost" class="form-control" />
+                <span asp-validation-for="TotalCost" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ExpiryDate" class="form-label"></label>
+                <input asp-for="ExpiryDate" class="form-control" />
+                <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="VendorId" class="form-label"></label>
+                <select asp-for="VendorId" asp-items="Model.VendorOptions" class="form-select">
+                    <option value="">Select Vendor</option>
+                </select>
+                <span asp-validation-for="VendorId" class="text-danger"></span>
+            </div>
+            <div class="col-12 d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

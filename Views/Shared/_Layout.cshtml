@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="en" class="semi-dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Mabati Production System</title>
+    <link href="~/admin-template-assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/bootstrap-extended.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/app.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/icons.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/plugins/datatable/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/semi-dark.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/header-colors.css" rel="stylesheet" />
+    <link href="/css/sidebar-theme.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="wrapper">
+        <div class="sidebar-wrapper" data-simplebar="true">
+            <div class="sidebar-header"><div><img src="@Url.Content("~/reference-logo.png")" class="logo-icon" alt="" /></div><div><h4 class="logo-text">Mabati</h4></div><button class="toggle-icon ms-auto border-0 bg-transparent" type="button" aria-label="Toggle navigation" aria-expanded="true"><i class="bx bx-arrow-to-left" aria-hidden="true"></i></button></div>
+            <nav aria-label="Operations">
+                <ul class="metismenu" id="menu">
+                    <li>
+                        <a asp-area="" asp-controller="Dashboard" asp-action="Index">
+                            <div class="parent-icon"><i class='bx bx-home-circle'></i></div>
+                            <div class="menu-title">Dashboard</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;" class="has-arrow">
+                            <div class="parent-icon"><i class="bx bx-category"></i></div>
+                            <div class="menu-title">Application</div>
+                        </a>
+                        <ul>
+                            <li><a asp-area="Admin" asp-controller="Orders" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>Orders</a></li>
+                            <li><a asp-area="Admin" asp-controller="Items" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>Products</a></li>
+                            <li><a asp-area="Admin" asp-controller="Coils" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>Coil Inventory</a></li>
+                            <li><a asp-area="Admin" asp-controller="Vendors" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>Suppliers</a></li>
+                            <li><a asp-area="Admin" asp-controller="Customers" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>Customers</a></li>
+                            <li><a asp-area="Admin" asp-controller="SaleAgents" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>Sales Agents</a></li>
+                            <li><a asp-area="Admin" asp-controller="Vehicles" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>Vehicles</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript:;" class="has-arrow">
+                            <div class="parent-icon"><i class="bx bx-cog"></i></div>
+                            <div class="menu-title">Administration</div>
+                        </a>
+                        <ul>
+                            <li><a asp-area="Admin" asp-controller="SystemCodes" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>System Codes</a></li>
+                            <li><a asp-area="Admin" asp-controller="SystemCodeDetails" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>System Code Details</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="javascript:;" class="has-arrow">
+                            <div class="parent-icon"><i class="bx bx-shield-quarter"></i></div>
+                            <div class="menu-title">Security</div>
+                        </a>
+                        <ul>
+                            <li><a asp-area="Admin" asp-controller="Users" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>System Users</a></li>
+                            <li><a asp-area="Admin" asp-controller="Roles" asp-action="Index"><i class="bx bx-right-arrow-alt"></i>System Roles</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <partial name="_Topbar" />
+        <main class="page-wrapper">
+            <div class="page-content">
+                <div class="row">
+                    <div class="col-xl-12 mx-auto">
+                        <div class="card">
+                            <div class="card-body">
+                                @RenderBody()
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <div class="overlay" aria-hidden="true"></div>
+        <footer class="page-footer"><p class="mb-0">Mabati Production System &middot; <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></p></footer>
+    </div>
+    <script src="~/admin-template-assets/js/jquery.min.js"></script>
+    <script src="~/admin-template-assets/js/bootstrap.bundle.min.js"></script>
+    <script src="~/admin-template-assets/plugins/simplebar/js/simplebar.min.js"></script>
+    <script src="~/admin-template-assets/plugins/metismenu/js/metisMenu.min.js"></script>
+    <script src="~/admin-template-assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
+    <script src="~/admin-template-assets/plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+            $(function() {
+                $('#menu').metisMenu();
+
+                $('table.datatable-basic').each(function() {
+                    if ($(this).find('tbody td[colspan]').length > 0) {
+                        return;
+                    }
+
+                    if (!$.fn.DataTable.isDataTable(this)) {
+                        $(this).DataTable();
+                    }
+                });
+            });
+    </script>
+    <script src="~/js/operations.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

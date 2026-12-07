@@ -1,0 +1,39 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.RoleDeleteViewModel
+
+@{
+    ViewData["Title"] = "Delete Role";
+}
+
+<h1 class="h3 text-danger">Delete Role</h1>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <p class="mb-1"><strong>Role:</strong> @Model.Name</p>
+        <p class="mb-3"><strong>Assigned users:</strong> @Model.UserCount</p>
+
+        @if (Model.Users.Count > 0)
+        {
+            <div class="alert alert-warning">
+                This role is assigned to users and cannot be deleted until assignments are removed.
+            </div>
+            <ul>
+                @foreach (var user in Model.Users)
+                {
+                    <li>@user</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-danger">This action cannot be undone.</p>
+        }
+
+        <form asp-action="Delete" method="post" class="d-flex gap-2 mt-3">
+            <input asp-for="Id" type="hidden" />
+            <button type="submit" class="btn btn-danger" @(Model.UserCount > 0 ? "disabled" : null)>Delete Role</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

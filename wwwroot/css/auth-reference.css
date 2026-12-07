@@ -1,0 +1,47 @@
+body.bg-login {
+    background-image: url('../login-background.png');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.identity-local-login h1 {
+    font-size: 1.25rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.identity-local-login #account h2,
+.identity-local-login #account hr {
+    display: none;
+}
+
+.identity-local-login .form-floating {
+    display: flex;
+    flex-direction: column;
+}
+
+.identity-local-login .form-floating > label {
+    position: static;
+    height: auto;
+    padding: 0;
+    margin-bottom: .5rem;
+    order: -1;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+}
+
+.identity-local-login .form-floating > .form-control {
+    min-height: 0;
+    height: auto;
+    padding: .5rem 1rem;
+    border-radius: 50rem;
+}
+
+.identity-local-login #login-submit {
+    border-radius: 50rem;
+    border-color: #00c8ff;
+    background: linear-gradient(to top, #00c8ff, #0072ff);
+}

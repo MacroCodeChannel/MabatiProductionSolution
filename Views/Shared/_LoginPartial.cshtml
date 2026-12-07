@@ -1,0 +1,44 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-action="Index" asp-controller="Vendors" asp-area="Admin">Vendors</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-action="Index" asp-controller="Coils" asp-area="Admin">Coils</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-action="Index" asp-controller="Vehicles" asp-area="Admin">Vehicles</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-action="Index" asp-controller="Customers" asp-area="Admin">Customers</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-action="Index" asp-controller="Items" asp-area="Admin">Items</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-action="Index" asp-controller="SystemCodes" asp-area="Admin">System Codes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-action="Index" asp-controller="SystemCodeDetails" asp-area="Admin">System Code Details</a>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        </li>
+    }
+</ul>

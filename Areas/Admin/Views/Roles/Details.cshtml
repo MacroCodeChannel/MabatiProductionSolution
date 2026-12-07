@@ -1,0 +1,44 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.RoleDetailsViewModel
+
+@{
+    ViewData["Title"] = "Role Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Role Details</h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label text-muted mb-1">Role Name</label>
+                <div class="fw-semibold">@Model.Name</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label text-muted mb-1">Normalized Name</label>
+                <div>@Model.NormalizedName</div>
+            </div>
+            <div class="col-12">
+                <label class="form-label text-muted mb-1">Users in Role</label>
+                @if (Model.Users.Count == 0)
+                {
+                    <div class="text-muted">No users assigned to this role.</div>
+                }
+                else
+                {
+                    <ul class="mb-0">
+                        @foreach (var user in Model.Users)
+                        {
+                            <li>@user</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

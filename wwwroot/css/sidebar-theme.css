@@ -1,0 +1,7 @@
+html.semi-dark .sidebar-wrapper {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+html.semi-dark .sidebar-wrapper .sidebar-header {
+    background-color: #4c0bce;
+}

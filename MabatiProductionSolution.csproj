@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-MabatiProductionSolution-0b5ed599-6cf6-4114-9068-99c8af0750d5</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Admin Template\assets\**\*" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\EmployeesManagement\wwwroot\assets\images\favicon-32x32.jpg" Link="wwwroot\images\favicon-32x32.jpg" />
+    <Content Include="..\EmployeesManagement\wwwroot\assets\images\Logo 2.jpeg" Link="wwwroot\images\Logo 2.jpeg" />
+    <Content Include="..\EmployeesManagement\wwwroot\assets\images\Logo 3.jpeg" Link="wwwroot\images\Logo 3.jpeg" />
+    <Content Include="..\EmployeesManagement\wwwroot\assets\images\Logo 4 .png" Link="wwwroot\images\Logo 4 .png" />
+    <Content Include="..\EmployeesManagement\wwwroot\assets\images\logo-icon.png" Link="wwwroot\images\logo-icon.png" />
+    <Content Include="..\EmployeesManagement\wwwroot\assets\images\logo-img.jpg" Link="wwwroot\images\logo-img.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
+    <PackageReference Include="NuGet.Packaging" Version="8.0.0" PrivateAssets="all" />
+    <PackageReference Include="NuGet.Protocol" Version="8.0.0" PrivateAssets="all" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+
+</Project>

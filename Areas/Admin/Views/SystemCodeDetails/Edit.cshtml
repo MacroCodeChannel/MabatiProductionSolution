@@ -1,0 +1,43 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.SystemCodeDetailFormViewModel
+
+@{
+    ViewData["Title"] = "Edit System Code Detail";
+}
+
+<h1 class="h3">Edit System Code Detail</h1>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="col-md-6">
+                <label asp-for="SystemCodeId" class="form-label"></label>
+                <select asp-for="SystemCodeId" class="form-select" asp-items="ViewBag.SystemCodeId"></select>
+                <span asp-validation-for="SystemCodeId" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Code" class="form-label"></label>
+                <input asp-for="Code" class="form-control" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Description" class="form-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

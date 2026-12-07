@@ -1,0 +1,68 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="text-center mb-4">
+    <h5 class="mt-3 mb-0">Hi, Mabati Team</h5>
+    <p class="mb-4">Please login before entering the page</p>
+</div>
+
+<div class="form-body">
+    <form id="account" method="post" class="row g-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="col-12">
+                    <label asp-for="Input.Email" class="form-label">Email Address</label>
+                    <input asp-for="Input.Email" type="email" class="form-control rounded-5" id="inputEmailAddress" autocomplete="username" aria-required="true" placeholder="Email Address" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Input.Password" class="form-label">Password</label>
+                    <input asp-for="Input.Password" type="password" class="form-control rounded-5" id="inputChoosePassword" autocomplete="current-password" aria-required="true" placeholder="Enter Password" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label class="form-check-label" asp-for="Input.RememberMe">@Html.DisplayNameFor(m => m.Input.RememberMe)</label>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a id="forgot-password" asp-page="./ForgotPassword">Forgot Password ?</a>
+                </div>
+
+                <div class="col-12">
+                    <div class="d-grid">
+                        <button id="login-submit" type="submit" class="btn btn-gradient-info rounded-5"><i class="bx bxs-lock-open"></i>Sign in</button>
+                    </div>
+                </div>
+    </form>
+</div>
+
+@if ((Model.ExternalLogins?.Count ?? 0) > 0)
+{
+    <div class="login-separater text-center mt-4">
+        <span>OR SIGN IN WITH</span>
+        <hr />
+    </div>
+
+    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="row g-2 mt-1">
+        @foreach (var provider in Model.ExternalLogins!)
+        {
+            <div class="col-12">
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-light rounded-5" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                </div>
+            </div>
+        }
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

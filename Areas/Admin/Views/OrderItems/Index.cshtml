@@ -1,0 +1,44 @@
+@model IEnumerable<MabatiProductionSolution.Areas.Admin.ViewModels.OrderItemReadViewModel>
+
+@{
+    ViewData["Title"] = "Order Items";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Order Items</h1>
+    <a asp-action="Create" class="btn btn-primary">Add Order Item</a>
+</div>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle mb-0 datatable-basic">
+        <thead class="table-light">
+            <tr>
+                <th>Order</th>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Discount</th>
+                <th>Total</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(item.Order?.OrderNumber ?? $"Order #{item.OrderId}")</td>
+                    <td>@(item.Item?.Name ?? $"Item #{item.ItemId}")</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("N2")</td>
+                    <td>@item.Discount.ToString("N2")</td>
+                    <td>@item.TotalPrice.ToString("N2")</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

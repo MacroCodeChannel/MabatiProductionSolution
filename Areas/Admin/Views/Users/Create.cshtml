@@ -1,0 +1,81 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.UserFormViewModel
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<h1 class="h3">Create User</h1>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" type="password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MiddleName" class="form-label"></label>
+                <input asp-for="MiddleName" class="form-control" />
+                <span asp-validation-for="MiddleName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="GenderId" class="form-label"></label>
+                <select asp-for="GenderId" class="form-select" asp-items="Model.GenderOptions">
+                    <option value="">-- Select Gender --</option>
+                </select>
+                <span asp-validation-for="GenderId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="UserTypeId" class="form-label"></label>
+                <select asp-for="UserTypeId" class="form-select" asp-items="Model.UserTypeOptions">
+                    <option value="">-- Select User Type --</option>
+                </select>
+                <span asp-validation-for="UserTypeId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SalesAgentId" class="form-label"></label>
+                <select asp-for="SalesAgentId" class="form-select" asp-items="Model.SalesAgentOptions">
+                    <option value="">-- Select Sales Agent --</option>
+                </select>
+                <span asp-validation-for="SalesAgentId" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="SelectedRoles" class="form-label"></label>
+                <select asp-for="SelectedRoles" class="form-select" asp-items="Model.RoleOptions">
+                    <option value="">-- Select Role --</option>
+                </select>
+                <span asp-validation-for="SelectedRoles" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Create User</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

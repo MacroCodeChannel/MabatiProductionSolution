@@ -1,0 +1,145 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.DashboardViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Executive Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Executive Dashboard</h1>
+    <span class="text-muted">Live database metrics</span>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 mb-4">
+    <div class="col"><div class="card rounded-4 bg-gradient-rainbow bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">KES @Model.TotalSales.ToString("N2")</h4><p class="mb-0 text-white">Sales</p></div><div class="fs-1 text-white"><i class='bx bx-wallet'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-burning bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalOrders</h4><p class="mb-0 text-white">Orders</p></div><div class="fs-1 text-white"><i class='bx bx-cart'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-moonlit bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalInvoices</h4><p class="mb-0 text-white">Invoices</p></div><div class="fs-1 text-white"><i class='bx bx-receipt'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-cosmic bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalPayments</h4><p class="mb-0 text-white">Payments</p></div><div class="fs-1 text-white"><i class='bx bx-credit-card'></i></div></div></div></div></div>
+
+    <div class="col"><div class="card rounded-4 bg-gradient-rainbow bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalAgents</h4><p class="mb-0 text-white">Agents</p></div><div class="fs-1 text-white"><i class='bx bx-user-voice'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-burning bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalCustomers</h4><p class="mb-0 text-white">Customers</p></div><div class="fs-1 text-white"><i class='bx bx-group'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-moonlit bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalVendors</h4><p class="mb-0 text-white">Vendors</p></div><div class="fs-1 text-white"><i class='bx bx-store'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-cosmic bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalVehicles</h4><p class="mb-0 text-white">Vehicles</p></div><div class="fs-1 text-white"><i class='bx bx-car'></i></div></div></div></div></div>
+
+    <div class="col"><div class="card rounded-4 bg-gradient-rainbow bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalItems</h4><p class="mb-0 text-white">Items</p></div><div class="fs-1 text-white"><i class='bx bx-box'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-burning bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.TotalDeliveries</h4><p class="mb-0 text-white">Deliveries</p></div><div class="fs-1 text-white"><i class='bx bx-package'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-moonlit bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.ActiveItems</h4><p class="mb-0 text-white">Items In Stock</p></div><div class="fs-1 text-white"><i class='bx bx-archive-in'></i></div></div></div></div></div>
+    <div class="col"><div class="card rounded-4 bg-gradient-cosmic bubble position-relative overflow-hidden"><div class="card-body"><div class="d-flex align-items-center justify-content-between"><div><h4 class="mb-0 text-white">@Model.ActiveDeliveries</h4><p class="mb-0 text-white">Active Deliveries</p></div><div class="fs-1 text-white"><i class='bx bx-map'></i></div></div></div></div></div>
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="h6">Items by Category</h2>
+                <div id="itemsByCategoryChart" style="height:360px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="h6">Orders / Invoices / Deliveries Trend</h2>
+                <div id="monthlyOpsChart" style="height:360px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="h6">Sales by Agent (Performance)</h2>
+                <div id="salesByAgentChart" style="height:420px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="h6">Deliveries by Vehicle</h2>
+                <div id="deliveriesByVehicleChart" style="height:420px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mt-3">
+    <div class="card-body">
+        <h2 class="h6">Sales Agent Leaderboard</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>Agent</th>
+                        <th class="text-end">Sales (KES)</th>
+                        <th class="text-end">Orders</th>
+                        <th class="text-end">Invoices</th>
+                        <th class="text-end">Deliveries</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var agent in Model.AgentPerformance)
+                {
+                    <tr>
+                        <td>@agent.Name</td>
+                        <td class="text-end">@agent.Sales.ToString("N2")</td>
+                        <td class="text-end">@agent.Orders</td>
+                        <td class="text-end">@agent.Invoices</td>
+                        <td class="text-end">@agent.Deliveries</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+    <script>
+        const monthly = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyTrends));
+        const categories = @Html.Raw(JsonSerializer.Serialize(Model.ItemCategoryBreakdown));
+        const vehicleDeliveries = @Html.Raw(JsonSerializer.Serialize(Model.VehicleDeliveryBreakdown));
+        const agentPerformance = @Html.Raw(JsonSerializer.Serialize(Model.AgentPerformance));
+
+        Highcharts.chart('itemsByCategoryChart', {
+            chart: { type: 'pie' },
+            title: { text: '' },
+            plotOptions: { pie: { innerSize: '60%', dataLabels: { enabled: true } } },
+            series: [{ name: 'Items', data: categories.map(x => ({ name: x.Name, y: x.Value })) }]
+        });
+
+        Highcharts.chart('monthlyOpsChart', {
+            chart: { type: 'column' },
+            title: { text: '' },
+            xAxis: { categories: monthly.map(x => x.Month) },
+            yAxis: [{ title: { text: 'Count' } }, { title: { text: 'Payments (KES)' }, opposite: true }],
+            series: [
+                { name: 'Orders', data: monthly.map(x => x.Orders) },
+                { name: 'Invoices', data: monthly.map(x => x.Invoices) },
+                { name: 'Deliveries', data: monthly.map(x => x.Deliveries) },
+                { name: 'Payments', type: 'spline', yAxis: 1, data: monthly.map(x => x.Payments) }
+            ]
+        });
+
+        Highcharts.chart('salesByAgentChart', {
+            chart: { type: 'bar' },
+            title: { text: '' },
+            xAxis: { categories: agentPerformance.map(x => x.Name), title: { text: null } },
+            yAxis: { min: 0, title: { text: 'Sales (KES)' } },
+            series: [{ name: 'Sales', data: agentPerformance.map(x => x.Sales) }]
+        });
+
+        Highcharts.chart('deliveriesByVehicleChart', {
+            chart: { type: 'column' },
+            title: { text: '' },
+            xAxis: { categories: vehicleDeliveries.map(x => x.Name) },
+            yAxis: { min: 0, title: { text: 'Deliveries' } },
+            series: [{ name: 'Deliveries', data: vehicleDeliveries.map(x => x.Value) }]
+        });
+    </script>
+}

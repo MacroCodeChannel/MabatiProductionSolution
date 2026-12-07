@@ -1,0 +1,41 @@
+@model IEnumerable<MabatiProductionSolution.Areas.Admin.ViewModels.SystemCodeDetailReadViewModel>
+
+@{
+    ViewData["Title"] = "System Code Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">System Code Details</h1>
+    <a asp-action="Create" class="btn btn-primary">Add Detail</a>
+</div>
+
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle mb-0 datatable-basic">
+        <thead class="table-light">
+            <tr>
+                <th>System Code</th>
+                <th>Code</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SystemCodeDescription</td>
+                    <td class="fw-semibold">@item.Code</td>
+                    <td>@item.Description</td>
+                    <td><span class="badge @(item.IsActive ? "text-bg-success" : "text-bg-secondary")">@(item.IsActive ? "Active" : "Inactive")</span></td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

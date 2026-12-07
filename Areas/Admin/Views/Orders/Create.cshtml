@@ -1,0 +1,216 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.OrderFormViewModel
+
+@{
+    ViewData["Title"] = "Create Order";
+    var itemCatalog = (IEnumerable<dynamic>)(ViewBag.ItemCatalog ?? new List<dynamic>());
+}
+<div class="row">
+    <div class="col-xl-12 mx-auto">
+        <h6 class="mb-0 text-uppercase">New Customer Order</h6>
+        <hr />
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Create" class="row g-3" id="orderForm">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="col-md-6">
+                        <label asp-for="OrderNumber" class="form-label"></label>
+                        <input asp-for="OrderNumber" class="form-control" />
+                        <span asp-validation-for="OrderNumber" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Destination" class="form-label"></label>
+                        <input asp-for="Destination" class="form-control" />
+                        <span asp-validation-for="Destination" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="CustomerId" class="form-label"></label>
+                        <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId"></select>
+                        <span asp-validation-for="CustomerId" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SaleAgentId" class="form-label"></label>
+                        <select asp-for="SaleAgentId" class="form-select" asp-items="ViewBag.SaleAgentId"></select>
+                        <span asp-validation-for="SaleAgentId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="mb-0">Order Items</h5>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="addLineItemBtn">
+                                <i class="bx bx-plus"></i> Add Item
+                            </button>
+                        </div>
+
+                        <div class="table-responsive border rounded">
+                            <table class="table align-middle mb-0" id="lineItemsTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="min-width:220px;">Item</th>
+                                        <th style="width:120px;">Qty</th>
+                                        <th style="width:160px;">Unit Price</th>
+                                        <th style="width:140px;">Discount</th>
+                                        <th style="width:160px;">Line Total</th>
+                                        <th style="width:90px;" class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (var i = 0; i < Model.LineItems.Count; i++)
+                                    {
+                                        <tr class="line-item-row">
+                                            <td>
+                                                <select name="LineItems[@i].ItemId" class="form-select item-select">
+                                                    <option value="">-- Select Item --</option>
+                                                    @foreach (var item in itemCatalog)
+                                                    {
+                                                        if ((int)item.Id == Model.LineItems[i].ItemId)
+                                                        {
+                                                            <option value="@item.Id" data-price="@item.UnitPrice" selected>@item.Name</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@item.Id" data-price="@item.UnitPrice">@item.Name</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input name="LineItems[@i].Quantity" value="@Model.LineItems[i].Quantity" class="form-control qty-input" type="number" min="1" />
+                                            </td>
+                                            <td>
+                                                <input name="LineItems[@i].UnitPrice" value="@Model.LineItems[i].UnitPrice" class="form-control unit-price-input" type="number" min="0" step="0.01" />
+                                            </td>
+                                            <td>
+                                                <input name="LineItems[@i].Discount" value="@Model.LineItems[i].Discount" class="form-control discount-input" type="number" min="0" step="0.01" />
+                                            </td>
+                                            <td>
+                                                <input class="form-control line-total" type="text" readonly />
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button" class="btn btn-sm btn-outline-danger remove-line-btn" title="Remove row">
+                                                    <i class="bx bx-minus"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-12 d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">Create Order</button>
+                        <button type="submit" class="btn btn-outline-primary" name="createAnother" value="true">Create &amp; Add Another</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        (() => {
+            const tableBody = document.querySelector('#lineItemsTable tbody');
+            const addBtn = document.getElementById('addLineItemBtn');
+            const orderForm = document.getElementById('orderForm');
+
+            const itemOptionsHtml = `
+                                                                        <option value="">-- Select Item --</option>
+                                                                        @foreach (var item in itemCatalog)
+                                                                        {
+                                                                                        @:<option value="@item.Id" data-price="@item.UnitPrice">@item.Name</option>
+                                                                        }
+                                                                    `;
+
+            function recalcRow(row) {
+                const qty = parseFloat(row.querySelector('.qty-input')?.value || '0');
+                const unitPrice = parseFloat(row.querySelector('.unit-price-input')?.value || '0');
+                const discount = parseFloat(row.querySelector('.discount-input')?.value || '0');
+                const total = (qty * unitPrice) - discount;
+                row.querySelector('.line-total').value = Number.isFinite(total) ? total.toFixed(2) : '0.00';
+            }
+
+            function renumberRows() {
+                const rows = tableBody.querySelectorAll('.line-item-row');
+                rows.forEach((row, index) => {
+                    row.querySelector('.item-select').setAttribute('name', `LineItems[${index}].ItemId`);
+                    row.querySelector('.qty-input').setAttribute('name', `LineItems[${index}].Quantity`);
+                    row.querySelector('.unit-price-input').setAttribute('name', `LineItems[${index}].UnitPrice`);
+                    row.querySelector('.discount-input').setAttribute('name', `LineItems[${index}].Discount`);
+                    recalcRow(row);
+                });
+            }
+
+            function addRow() {
+                const row = document.createElement('tr');
+                row.className = 'line-item-row';
+                row.innerHTML = `
+                                                                            <td>
+                                                                                <select class="form-select item-select">${itemOptionsHtml}</select>
+                                                                            </td>
+                                                                            <td><input class="form-control qty-input" type="number" min="1" value="1" /></td>
+                                                                            <td><input class="form-control unit-price-input" type="number" min="0" step="0.01" value="0" /></td>
+                                                                            <td><input class="form-control discount-input" type="number" min="0" step="0.01" value="0" /></td>
+                                                                            <td><input class="form-control line-total" type="text" readonly /></td>
+                                                                            <td class="text-end">
+                                                                                <button type="button" class="btn btn-sm btn-outline-danger remove-line-btn" title="Remove row">
+                                                                                    <i class="bx bx-minus"></i>
+                                                                                </button>
+                                                                            </td>
+                                                                        `;
+                tableBody.appendChild(row);
+                renumberRows();
+            }
+
+            addBtn.addEventListener('click', addRow);
+
+            tableBody.addEventListener('click', (e) => {
+                const removeBtn = e.target.closest('.remove-line-btn');
+                if (!removeBtn) return;
+
+                const rows = tableBody.querySelectorAll('.line-item-row');
+                if (rows.length === 1) {
+                    return;
+                }
+
+                removeBtn.closest('tr')?.remove();
+                renumberRows();
+            });
+
+            tableBody.addEventListener('change', (e) => {
+                const select = e.target.closest('.item-select');
+                if (select) {
+                    const selectedOption = select.options[select.selectedIndex];
+                    const unitPriceInput = select.closest('tr')?.querySelector('.unit-price-input');
+                    const suggestedPrice = parseFloat(selectedOption?.dataset.price || '0');
+                    if (unitPriceInput && suggestedPrice > 0) {
+                        unitPriceInput.value = suggestedPrice.toFixed(2);
+                    }
+                }
+
+                const row = e.target.closest('tr');
+                if (row) recalcRow(row);
+            });
+
+            tableBody.addEventListener('input', (e) => {
+                const row = e.target.closest('tr');
+                if (row) recalcRow(row);
+            });
+
+            orderForm.addEventListener('submit', () => {
+                renumberRows();
+            });
+
+            renumberRows();
+        })();
+    </script>
+}

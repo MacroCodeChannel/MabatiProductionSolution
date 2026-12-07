@@ -1,0 +1,66 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.SaleAgentFormViewModel
+
+@{
+    ViewData["Title"] = "Sales Agent";
+}
+
+<h1>Sales Agent</h1>
+<hr />
+<form asp-action="Create" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-6">
+                <label asp-for="AgentCode" class="form-label"></label>
+                <input asp-for="AgentCode" class="form-control" />
+                <span asp-validation-for="AgentCode" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="EmailAddress" class="form-label"></label>
+                <input asp-for="EmailAddress" class="form-control" />
+                <span asp-validation-for="EmailAddress" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PINNumber" class="form-label"></label>
+                <input asp-for="PINNumber" class="form-control" />
+                <span asp-validation-for="PINNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="NationalIdNumber" class="form-label"></label>
+                <input asp-for="NationalIdNumber" class="form-control" />
+                <span asp-validation-for="NationalIdNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="GenderId" class="form-label"></label>
+                <select asp-for="GenderId" class="form-select" asp-items="ViewBag.GenderId"></select>
+            </div>
+            <div class="col-12">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+</form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

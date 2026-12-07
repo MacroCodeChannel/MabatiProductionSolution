@@ -1,0 +1,43 @@
+@inject Microsoft.AspNetCore.Identity.SignInManager<MabatiProductionSolution.Models.ApplicationUser> SignInManager
+@{
+    var hideEmptyExternalLogin = Context.Request.Path.Equals("/Identity/Account/Login", StringComparison.OrdinalIgnoreCase)
+        && !(await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Mabati Production System</title>
+    <link href="~/admin-template-assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/bootstrap-extended.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/app.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/icons.css" rel="stylesheet" />
+    <link href="/css/auth-reference.css" rel="stylesheet" />
+    @if (hideEmptyExternalLogin)
+    {
+        <style>
+            .identity-local-login .row > .col-lg-4 { display: none; }
+            .identity-local-login .row > .col-lg-6 { width: 100%; }
+        </style>
+    }
+</head>
+<body class="bg-login">
+    <div class="wrapper">
+        <main class="section-authentication-signin d-flex align-items-center justify-content-center my-5 my-lg-0">
+            <div class="container">
+                <div class="row"><div class="@(hideEmptyExternalLogin ? "col-12 col-lg-6 col-xl-4" : "col-12 col-lg-10 col-xl-8") mx-auto">
+                    <div class="card rounded-4"><div class="card-body"><div class="border p-4 rounded-4">
+                        <div class="text-center mb-4"><a href="@Url.Action("Index", "Home", new { area = "" })"><img src="@Url.Content("~/reference-logo.png")" width="70" alt="Mabati Production System home" /></a></div>
+                        <div class="@(hideEmptyExternalLogin ? "identity-local-login" : "")">@RenderBody()</div>
+                    </div></div></div>
+                </div></div>
+            </div>
+        </main>
+    </div>
+    <script src="~/admin-template-assets/js/bootstrap.bundle.min.js"></script>
+    <script src="~/admin-template-assets/js/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

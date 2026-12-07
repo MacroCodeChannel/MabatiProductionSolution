@@ -1,0 +1,43 @@
+<header>
+    <div class="topbar d-flex align-items-center">
+        <nav class="navbar navbar-expand" aria-label="Account navigation">
+            <button class="mobile-toggle-menu border-0 bg-transparent" type="button" aria-label="Open navigation" aria-expanded="false"><i class="bx bx-menu" aria-hidden="true"></i></button>
+            <span class="ms-3 text-secondary d-none d-md-inline">Mabati Production System</span>
+            <div class="top-menu ms-auto">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item dropdown dropdown-large">
+                        <button class="nav-link dropdown-toggle dropdown-toggle-nocaret border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Shortcuts" title="Shortcuts"><i class="bx bx-category" aria-hidden="true"></i></button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <div class="row row-cols-2 g-3 p-3">
+                                <div class="col text-center"><a asp-area="" asp-controller="Dashboard" asp-action="Index"><div class="app-box mx-auto bg-gradient-cosmic text-white"><i class="bx bx-home-circle"></i></div><div class="app-title">Dashboard</div></a></div>
+                                <div class="col text-center"><a asp-area="Admin" asp-controller="Orders" asp-action="Index"><div class="app-box mx-auto bg-gradient-burning text-white"><i class="bx bx-cart"></i></div><div class="app-title">Orders</div></a></div>
+                                <div class="col text-center"><a asp-area="Admin" asp-controller="Coils" asp-action="Index"><div class="app-box mx-auto bg-gradient-lush text-white"><i class="bx bx-package"></i></div><div class="app-title">Coils</div></a></div>
+                                <div class="col text-center"><a asp-area="Admin" asp-controller="Vendors" asp-action="Index"><div class="app-box mx-auto bg-gradient-moonlit text-white"><i class="bx bx-store"></i></div><div class="app-title">Suppliers</div></a></div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown dropdown-large">
+                        <button class="nav-link dropdown-toggle dropdown-toggle-nocaret border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications" title="Notifications"><i class="bx bx-bell" aria-hidden="true"></i></button>
+                        <div class="dropdown-menu dropdown-menu-end"><div class="msg-header"><p class="msg-header-title">Notifications</p></div><p class="p-3 mb-0 text-secondary">Notifications unavailable</p><a class="dropdown-item" asp-area="" asp-controller="Dashboard" asp-action="Index" asp-fragment="attention">View sample alerts</a></div>
+                    </li>
+                    <li class="nav-item dropdown dropdown-large">
+                        <button class="nav-link dropdown-toggle dropdown-toggle-nocaret border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Messages" title="Messages"><i class="bx bx-comment" aria-hidden="true"></i></button>
+                        <div class="dropdown-menu dropdown-menu-end"><div class="msg-header"><p class="msg-header-title">Messages</p></div><p class="p-3 mb-0 text-secondary">Messages unavailable</p></div>
+                    </li>
+                </ul>
+            </div>
+            <div class="user-box dropdown">
+                <button class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                    <span class="user-img bg-light d-flex align-items-center justify-content-center"><i class="bx bx-user fs-4" aria-hidden="true"></i></span>
+                    <span class="user-info ps-3 text-start"><span class="user-name d-block">@User.Identity?.Name</span><span class="designattion d-block">Account</span></span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index"><i class="bx bx-user"></i><span>Profile</span></a></li>
+                    <li><a class="dropdown-item" asp-area="" asp-controller="Dashboard" asp-action="Index"><i class="bx bx-home-circle"></i><span>Dashboard</span></a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Account/Login", new { area = "Identity" })"><button class="dropdown-item" type="submit"><i class="bx bx-log-out-circle"></i><span>Sign out</span></button></form></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</header>

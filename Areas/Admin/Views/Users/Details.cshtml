@@ -1,0 +1,111 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.UserDetailsViewModel
+
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">User Details</h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Full Name</label>
+                <div class="fw-semibold">@Model.FullName</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Email</label>
+                <div>@Model.Email</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Username</label>
+                <div>@Model.UserName</div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">First Name</label>
+                <div>@Model.FirstName</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Middle Name</label>
+                <div>@(string.IsNullOrWhiteSpace(Model.MiddleName) ? "-" : Model.MiddleName)</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Last Name</label>
+                <div>@Model.LastName</div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Gender</label>
+                <div>@(Model.GenderDescription ?? "-")</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">User Type</label>
+                <div>@(Model.UserTypeDescription ?? "-")</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Sales Agent</label>
+                <div>@(Model.SalesAgentName ?? "-")</div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Email Confirmed</label>
+                <div>@(Model.EmailConfirmed ? "Yes" : "No")</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Lockout Enabled</label>
+                <div>@(Model.LockoutEnabled ? "Yes" : "No")</div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted mb-1">Status</label>
+                <div>
+                    <span class="badge @(Model.IsLockedOut ? "text-bg-secondary" : "text-bg-success")">
+                        @(Model.IsLockedOut ? "Inactive" : "Active")
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label text-muted mb-1">Roles</label>
+                <div>
+                    @if (Model.Roles.Count == 0)
+                    {
+                        <span class="text-muted">No roles assigned.</span>
+                    }
+                    else
+                    {
+                        @foreach (var role in Model.Roles)
+                        {
+                            <span class="badge text-bg-light border me-1">@role</span>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-3">
+                <a asp-action="ResetPassword" asp-route-id="@Model.Id" class="btn btn-outline-warning">Reset Password</a>
+                <a asp-action="ChangePassword" asp-route-id="@Model.Id" class="btn btn-outline-warning">Change Password</a>
+                @if (Model.IsLockedOut)
+                {
+                    <form asp-action="Reactivate" asp-route-id="@Model.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-success">Reactivate</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-action="Deactivate" asp-route-id="@Model.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-dark">Deactivate</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

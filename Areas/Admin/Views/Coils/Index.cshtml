@@ -1,0 +1,164 @@
+@model MabatiProductionSolution.Areas.Admin.ViewModels.CoilIndexViewModel
+
+@{
+    ViewData["Title"] = "Coils";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Coils</h1>
+    <a asp-action="Create" class="btn btn-primary">New Coil</a>
+</div>
+
+<form method="get" class="card card-body border-0 shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Search</label>
+            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Coil, batch, material" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Vendor</label>
+            <select class="form-select" name="vendorId">
+                <option value="">All</option>
+                @foreach (var vendor in Model.VendorOptions)
+                {
+                    if (Model.VendorId.HasValue && vendor.Value == Model.VendorId.Value.ToString())
+                    {
+                        <option value="@vendor.Value" selected>@vendor.Text</option>
+                    }
+                    else
+                    {
+                        <option value="@vendor.Value">@vendor.Text</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="isActive">
+                <option value="">All</option>
+                @if (Model.IsActive == true)
+                {
+                    <option value="true" selected>Active</option>
+                }
+                else
+                {
+                    <option value="true">Active</option>
+                }
+
+                @if (Model.IsActive == false)
+                {
+                    <option value="false" selected>Inactive</option>
+                }
+                else
+                {
+                    <option value="false">Inactive</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Page size</label>
+            <select class="form-select" name="pageSize">
+                @if (Model.PageSize == 10)
+                {
+                    <option value="10" selected>10</option>
+                }
+                else
+                {
+                    <option value="10">10</option>
+                }
+                @if (Model.PageSize == 20)
+                {
+                    <option value="20" selected>20</option>
+                }
+                else
+                {
+                    <option value="20">20</option>
+                }
+                @if (Model.PageSize == 50)
+                {
+                    <option value="50" selected>50</option>
+                }
+                else
+                {
+                    <option value="50">50</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-outline-primary">Go</button>
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle mb-0 datatable-basic">
+        <thead class="table-light">
+            <tr>
+                <th><a class="text-decoration-none" asp-action="Index" asp-route-searchTerm="@Model.SearchTerm" asp-route-vendorId="@Model.VendorId" asp-route-isActive="@Model.IsActive" asp-route-pageSize="@Model.PageSize" asp-route-sortBy="coilNumber" asp-route-sortDir="@(Model.SortBy == "coilNumber" && Model.SortDir == "asc" ? "desc" : "asc")">Coil #</a></th>
+                <th><a class="text-decoration-none" asp-action="Index" asp-route-searchTerm="@Model.SearchTerm" asp-route-vendorId="@Model.VendorId" asp-route-isActive="@Model.IsActive" asp-route-pageSize="@Model.PageSize" asp-route-sortBy="material" asp-route-sortDir="@(Model.SortBy == "material" && Model.SortDir == "asc" ? "desc" : "asc")">Material</a></th>
+                <th>Thickness</th>
+                <th>Batch</th>
+                <th>Weight (kg)</th>
+                <th><a class="text-decoration-none" asp-action="Index" asp-route-searchTerm="@Model.SearchTerm" asp-route-vendorId="@Model.VendorId" asp-route-isActive="@Model.IsActive" asp-route-pageSize="@Model.PageSize" asp-route-sortBy="cost" asp-route-sortDir="@(Model.SortBy == "cost" && Model.SortDir == "asc" ? "desc" : "asc")">Cost</a></th>
+                <th>Expiry</th>
+                <th>Vendor</th>
+                <th><a class="text-decoration-none" asp-action="Index" asp-route-searchTerm="@Model.SearchTerm" asp-route-vendorId="@Model.VendorId" asp-route-isActive="@Model.IsActive" asp-route-pageSize="@Model.PageSize" asp-route-sortBy="status" asp-route-sortDir="@(Model.SortBy == "status" && Model.SortDir == "asc" ? "desc" : "asc")">Status</a></th>
+                <th><a class="text-decoration-none" asp-action="Index" asp-route-searchTerm="@Model.SearchTerm" asp-route-vendorId="@Model.VendorId" asp-route-isActive="@Model.IsActive" asp-route-pageSize="@Model.PageSize" asp-route-sortBy="createdOn" asp-route-sortDir="@(Model.SortBy == "createdOn" && Model.SortDir == "asc" ? "desc" : "asc")">Created</a></th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Items.Count == 0)
+            {
+                <tr>
+                    <td colspan="11" class="text-center text-muted py-4">No coils found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.CoilNumber</td>
+                        <td>@item.CoilMaterial</td>
+                        <td>@item.Thickness</td>
+                        <td>@item.BatchNumber</td>
+                        <td>@item.ReceivedWeightKg.ToString("N2")</td>
+                        <td>@item.TotalCost.ToString("N2")</td>
+                        <td>@item.ExpiryDate?.ToString("dd MMM yyyy")</td>
+                        <td>@item.VendorName</td>
+                        <td><span class="badge @(item.IsActive ? "text-bg-success" : "text-bg-secondary")">@(item.IsActive ? "Active" : "Inactive")</span></td>
+                        <td>@item.CreatedOn.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-3" aria-label="Coil pagination">
+        <ul class="pagination justify-content-end">
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : null)">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@i"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-searchTerm="@Model.SearchTerm"
+                       asp-route-vendorId="@Model.VendorId"
+                       asp-route-isActive="@Model.IsActive"
+                       asp-route-sortBy="@Model.SortBy"
+                       asp-route-sortDir="@Model.SortDir">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

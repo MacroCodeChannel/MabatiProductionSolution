@@ -1,0 +1,38 @@
+{
+  "status": "proposed mock contracts; not implemented endpoints",
+  "dashboard": {
+    "plantId": "plant-01",
+    "shiftId": "shift-2026-12-06-day",
+    "window": { "from": "2026-12-06T06:00:00Z", "to": "2026-12-06T14:00:00Z" },
+    "asOf": "2026-12-06T12:00:00Z",
+    "metrics": [
+      { "key": "productionRate", "value": 128, "unit": "sheets/hour", "target": 120, "status": "on_target", "trend": [98, 105, 118, 128] },
+      { "key": "throughput", "value": 1024, "unit": "sheets", "target": 1200, "status": "on_track", "trend": [300, 540, 790, 1024] },
+      { "key": "oee", "value": 78.6, "unit": "%", "target": 85, "status": "improving", "trend": [72, 75, 77, 78.6] },
+      { "key": "scrapRate", "value": 3.2, "unit": "%", "target": 2.5, "status": "above_target", "trend": [2.4, 2.6, 2.9, 3.2] },
+      { "key": "machineUtilization", "value": 82, "unit": "%", "target": null, "status": "on_track", "trend": [73, 76, 79, 82] },
+      { "key": "workInProgress", "value": 6, "unit": "jobs", "target": null, "status": "in_progress", "trend": [3, 4, 5, 6] },
+      { "key": "inventoryLevels", "value": 142, "unit": "tonnes", "target": null, "status": "review_stock", "trend": [160, 155, 148, 142] },
+      { "key": "pendingOrders", "value": 18, "unit": "orders", "target": null, "status": "attention", "trend": [12, 14, 16, 18] },
+      { "key": "qcFailures", "value": 7, "unit": "checks", "target": null, "status": "investigate", "trend": [2, 3, 5, 7] },
+      { "key": "maintenanceAlerts", "value": 3, "unit": "alerts", "target": null, "status": "action_needed", "trend": [1, 2, 2, 3] }
+    ]
+  },
+  "machineEvent": {
+    "type": "machine.metrics",
+    "schemaVersion": 1,
+    "plantId": "plant-01",
+    "machineId": "line-01-former",
+    "sequence": 1042,
+    "observedAt": "2026-12-06T12:00:00Z",
+    "state": "running",
+    "metrics": { "speedMetersPerMinute": 18.5, "temperatureCelsius": 42.1, "goodSheets": 412 }
+  },
+  "problem": {
+    "type": "https://example.com/problems/stale-data",
+    "title": "Machine data is unavailable",
+    "status": 503,
+    "detail": "The latest reading could not be retrieved.",
+    "correlationId": "example-correlation-id"
+  }
+}

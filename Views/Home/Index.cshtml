@@ -1,0 +1,93 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Production overview";
+    var metrics = new[] {
+        new { Name = "Production rate", Value = "128", Unit = "sheets / hr", Change = "+8.2%", Status = "On target", Color = "bg-gradient-worldcup", Icon = "bx-tachometer", Detail = "Target: 120 sheets / hr", Bars = new[] { 38, 48, 44, 58, 52, 70, 65, 78, 74, 90, 84, 100 } },
+        new { Name = "Throughput", Value = "1,024", Unit = "sheets", Change = "+6.4%", Status = "On track", Color = "bg-gradient-rainbow", Icon = "bx-layer", Detail = "Shift target: 1,200 sheets", Bars = new[] { 30, 42, 38, 50, 55, 60, 59, 72, 78, 80, 90, 100 } },
+        new { Name = "OEE", Value = "78.6", Unit = "%", Change = "+2.1 pts", Status = "Improving", Color = "bg-gradient-smile", Icon = "bx-pie-chart-alt", Detail = "Target: 85%", Bars = new[] { 55, 62, 58, 64, 59, 71, 68, 74, 70, 82, 77, 85 } },
+        new { Name = "Scrap rate", Value = "3.2", Unit = "%", Change = "+0.8 pts", Status = "Above target", Color = "bg-gradient-pinki", Icon = "bx-error-circle", Detail = "Target: below 2.5%", Bars = new[] { 35, 40, 32, 45, 50, 45, 56, 61, 58, 72, 67, 80 } },
+        new { Name = "Machine utilization", Value = "82", Unit = "%", Change = "+4.0 pts", Status = "On track", Color = "bg-gradient-rainbow", Icon = "bx-cog", Detail = "9 of 11 machines running", Bars = new[] { 45, 50, 55, 52, 60, 66, 64, 72, 68, 78, 76, 84 } },
+        new { Name = "Work in progress", Value = "6", Unit = "jobs", Change = "2 due today", Status = "In progress", Color = "bg-gradient-burning", Icon = "bx-loader-circle", Detail = "Across 3 production lines", Bars = new[] { 35, 35, 50, 50, 65, 50, 65, 65, 80, 65, 80, 80 } },
+        new { Name = "Inventory levels", Value = "142", Unit = "tonnes", Change = "3 items low", Status = "Review stock", Color = "bg-gradient-moonlit", Icon = "bx-package", Detail = "Available raw material", Bars = new[] { 95, 88, 82, 78, 72, 70, 64, 60, 55, 50, 46, 42 } },
+        new { Name = "Pending orders", Value = "18", Unit = "orders", Change = "4 due today", Status = "Attention", Color = "bg-gradient-cosmic", Icon = "bx-cart", Detail = "Awaiting production or dispatch", Bars = new[] { 40, 45, 50, 55, 45, 60, 55, 65, 70, 65, 75, 80 } },
+        new { Name = "QC failures", Value = "7", Unit = "checks", Change = "+2 this shift", Status = "Investigate", Color = "bg-gradient-rainbow", Icon = "bx-check-shield", Detail = "3 awaiting disposition", Bars = new[] { 18, 30, 18, 32, 28, 42, 36, 48, 40, 60, 54, 72 } },
+        new { Name = "Maintenance alerts", Value = "3", Unit = "open", Change = "1 high priority", Status = "Action needed", Color = "bg-gradient-burning", Icon = "bx-wrench", Detail = "1 machine requires attention", Bars = new[] { 20, 20, 40, 40, 40, 60, 40, 60, 60, 60, 80, 60 } }
+    };
+}
+<!doctype html>
+<html lang="en" class="semi-dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Mabati Production System</title>
+    <link href="~/admin-template-assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/bootstrap-extended.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/app.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/icons.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/semi-dark.css" rel="stylesheet" />
+    <link href="~/admin-template-assets/css/header-colors.css" rel="stylesheet" />
+    <link href="/css/sidebar-theme.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="wrapper">
+        <aside class="sidebar-wrapper" aria-label="Main navigation" data-simplebar="true">
+            <div class="sidebar-header">
+                <div><img src="@Url.Content("~/reference-logo.png")" class="logo-icon" alt="" /></div>
+                <div><h4 class="logo-text">Mabati</h4></div>
+                <button class="toggle-icon ms-auto border-0 bg-transparent" type="button" aria-label="Toggle navigation" aria-expanded="true"><i class="bx bx-arrow-to-left" aria-hidden="true"></i></button>
+            </div>
+            <nav aria-label="Operations"><ul class="metismenu" id="menu">
+                <li class="menu-label">Operations</li>
+                <li class="mm-active"><a href="#main" aria-current="page"><div class="parent-icon"><i class="bx bx-home-circle"></i></div><div class="menu-title">Dashboard</div></a></li>
+                <li><a href="#production"><div class="parent-icon"><i class="bx bx-bar-chart-alt-2"></i></div><div class="menu-title">Production</div></a></li>
+                <li><a href="#machines"><div class="parent-icon"><i class="bx bx-cog"></i></div><div class="menu-title">Machine status</div></a></li>
+                <li><a href="#attention"><div class="parent-icon"><i class="bx bx-error-circle"></i></div><div class="menu-title">Quality &amp; alerts</div></a></li>
+                <li class="menu-label">Management</li>
+                <li><a asp-area="Admin" asp-controller="Orders" asp-action="Index"><div class="parent-icon"><i class="bx bx-cart"></i></div><div class="menu-title">Orders</div></a></li>
+                <li><a asp-area="Admin" asp-controller="Coils" asp-action="Index"><div class="parent-icon"><i class="bx bx-package"></i></div><div class="menu-title">Coil inventory</div></a></li>
+                <li><a asp-area="Admin" asp-controller="Items" asp-action="Index"><div class="parent-icon"><i class="bx bx-box"></i></div><div class="menu-title">Items</div></a></li>
+                <li><a asp-area="Admin" asp-controller="Vendors" asp-action="Index"><div class="parent-icon"><i class="bx bx-store"></i></div><div class="menu-title">Suppliers</div></a></li>
+                <li><a asp-area="Admin" asp-controller="Customers" asp-action="Index"><div class="parent-icon"><i class="bx bx-group"></i></div><div class="menu-title">Customers</div></a></li>
+            </ul></nav>
+        </aside>
+        <partial name="_Topbar" />
+        <main class="page-wrapper" id="main"><div class="page-content">
+            <h1 class="visually-hidden">Production overview</h1>
+            <div class="alert alert-info" role="status">Sample workspace: the figures below are illustrative and are not connected to production systems. <a href="#attention" class="alert-link">Review issues</a></div>
+            <section id="production" aria-labelledby="production-heading"><h2 id="production-heading" class="visually-hidden">Today's performance</h2><div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+                @foreach (var metric in metrics.Take(4)) {
+                    <div class="col"><article class="card rounded-4 @metric.Color h-100 text-white"><div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between gap-2"><div><p class="mb-0 text-white">@metric.Name</p><h3 class="h4 my-1 text-white">@metric.Value <small class="fs-6">@metric.Unit</small></h3></div><i class="bx @metric.Icon fs-1" aria-hidden="true"></i></div>
+                        <small class="text-white">@metric.Change</small> <span class="badge bg-light text-dark">@metric.Status</span>
+                        <details class="mt-2"><summary>View details</summary><p class="mb-2 mt-2">@metric.Detail</p><div style="height:40px"><canvas class="metric-chart" data-values="@string.Join(",", metric.Bars)" aria-hidden="true"></canvas></div><span class="visually-hidden">Sample chart, relative values: @string.Join(", ", metric.Bars).</span></details>
+                    </div></article></div>
+                }
+            </div>
+            <div class="row row-cols-1 row-cols-lg-3 g-3 mb-4">
+                <div class="col"><div class="card rounded-4 h-100"><div class="card-header fw-semibold">Production overview</div><div class="card-body p-2"><div id="production-chart" style="height:280px"></div><p class="visually-hidden">Illustrative hourly output in sheets: 112, 124, 130, 128, 136, 132, 126 and 136. Target: 120 sheets per hour.</p></div></div></div>
+                <div class="col"><div class="card rounded-4 h-100"><div class="card-header fw-semibold">Line status</div><div class="card-body p-2"><div id="line-status-chart" style="height:280px"></div><p class="visually-hidden">Illustrative line status: 3 running and 1 paused.</p></div></div></div>
+                <div class="col"><div class="card rounded-4 h-100"><div class="card-header fw-semibold">OEE trend</div><div class="card-body p-2"><div id="oee-chart" style="height:280px"></div><p class="visually-hidden">Illustrative OEE rises from 73 to 78.6 percent against an 85 percent target.</p></div></div></div>
+            </div>
+            <div class="row row-cols-1 row-cols-lg-3 g-3 mb-4">
+                <div class="col"><div class="card rounded-4 h-100"><div class="card-header fw-semibold">Scrap rate trend</div><div class="card-body p-2"><div id="scrap-chart" style="height:280px"></div><p class="visually-hidden">Illustrative scrap rises from 2.4 to 3.2 percent against a maximum target of 2.5 percent.</p></div></div></div>
+                <div class="col"><div class="card rounded-4 h-100"><div class="card-header fw-semibold">Overall equipment effectiveness</div><div class="card-body p-2"><div id="oee-gauge" style="height:280px"></div><p class="visually-hidden">Illustrative OEE is 78.6 percent; target is 85 percent.</p></div></div></div>
+                <div class="col"><div class="card rounded-4 h-100"><div class="card-header fw-semibold">Output by line</div><div class="card-body p-2"><div id="line-output-chart" style="height:280px"></div><p class="visually-hidden">Illustrative output: corrugation 412 sheets, box profile 356 sheets, cutting 256 sheets and roll forming 0 sheets.</p></div></div></div>
+            </div>
+            </section>
+        </div></main>
+        <div class="overlay" aria-hidden="true"></div>
+        <footer class="page-footer"><p class="mb-0">Mabati Production System &middot; <a asp-controller="Home" asp-action="Privacy">Privacy</a></p></footer>
+    </div>
+    <script src="~/admin-template-assets/js/bootstrap.bundle.min.js"></script>
+    <script src="~/admin-template-assets/plugins/simplebar/js/simplebar.min.js"></script>
+    <script src="~/admin-template-assets/plugins/chartjs/js/Chart.min.js"></script>
+    <script src="~/admin-template-assets/plugins/highcharts/js/highcharts.js"></script>
+    <script src="~/admin-template-assets/plugins/highcharts/js/highcharts-more.js"></script>
+    <script src="~/admin-template-assets/plugins/highcharts/js/solid-gauge.js"></script>
+    <script src="~/admin-template-assets/plugins/highcharts/js/accessibility.js"></script>
+    <script src="~/js/operations.js" asp-append-version="true"></script>
+</body>
+</html>
